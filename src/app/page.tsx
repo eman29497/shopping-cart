@@ -1,65 +1,65 @@
-import Image from "next/image";
+'use client';
+import { useState } from "react";
 
-export default function Home() {
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+interface Product{
+  id:number;
+  description:string;
+  price:number;
+  image:string;
+}
+const products:Product[] = [
+  {id :1 ,description:'Premium Laptop',price:1200 ,image:'/laptop.jpg '},
+  {id :2 ,description:'Smart Watch',price:1300,image:'/watch.jpg'},
+  {id :3 ,description:'Gaming Mouse',price:1400,image:'/mouse.jpg'},
+];
+export default function App(){
+  const [cart,setCart]=useState<Product[]>([]);
+  const addToCart= (product:Product)=>{
+  setCart([...cart,product]);
+  };
+  const removeFromCart = (index:number)=>{
+    const updatedCart = cart.filter((_,i) => i !== index);
+    setCart(updatedCart);
+  }
+ 
+  return(
+    <div className="flex gap-10 min-h-screen">
+     <div className="flex-[2] border p-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <h2 className="text-xl font-bold mb-4">Products</h2>
+      {products.map((item)=>(
+        <div key={item.id} className="border p-4 rounded-lg shadow-sm bg-white">
+          <img 
+          src={item.image}
+          alt={item.description}
+          className="w-full h-48 object-cover rounded-md mb-4"
+          />
+        <p className="font-bold text-lg">{item.description}</p>
+        <p className="text-blue-600 font-semibold">${item.price}</p>
+        <button 
+        onClick={()=>addToCart(item)}
+        className="mt-3 w-full bg-black text-white py-2 rounded-md hover:bg-gray-800 transition">
+          Add to Cart
+        </button>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      ))}
+      </div> 
+      <div className="flex-[1] bg-gray-100 p-4 rounded">
+        <h2 className="text-xl font-bold mb-4">Cart</h2>
+        {cart.map((item,index)=>(
+          <div key={index}className="flex justify-between bg-white p-2 rounded shadow-sm">
+            <span>{item.description}</span>
+            <span className="font-bold">${item.price}</span>
+            <button 
+            onClick={()=>removeFromCart(index)}
+            className="text-red-500 hover:text-red-700 text-sm font-semibold">Remove</button>
+            </div>
+        ))}
+        <hr className="my-4 border-gray-300"/>
+        <div className="flex justify-between font-bold text-lg">
+          <span>Total:</span>
+          <span>${cart.reduce((total,item)=>total+item.price,0)}</span>
         </div>
-      </main>
+      </div>
     </div>
-  );
+  )
 }
